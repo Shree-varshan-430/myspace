@@ -7,6 +7,16 @@ import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white border-t border-navy-800 relative overflow-hidden">
+      {/* Subtle architectural background image */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-20 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/images/company/real-project-62.jpeg')" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 pointer-events-none bg-gradient-to-t from-navy-950 via-navy-950/90 to-navy-950/85"
+        aria-hidden="true"
+      />
       {/* Subtle blueprint grid background */}
       <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
 
@@ -51,7 +61,7 @@ export default function Footer() {
 
           {/* Col 2: Construction Services */}
           <div>
-            <h3 className="text-xs font-semibold text-brand-blue uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-semibold text-brand-mustard-light uppercase tracking-wider mb-4">
               Construction
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -171,9 +181,9 @@ export default function Footer() {
             <div className="space-y-2.5">
               <a
                 href={`tel:${siteConfig.contact.phone.replace(/[^0-9+]/g, '')}`}
-                className="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900 border border-navy-800 hover:border-brand-blue text-slate-200 hover:text-white transition-all group"
+                className="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900 border border-navy-800 hover:border-brand-mustard text-slate-200 hover:text-white transition-all group"
               >
-                <Phone className="w-4 h-4 text-brand-blue group-hover:scale-110 transition-transform shrink-0" />
+                <Phone className="w-4 h-4 text-brand-mustard-light group-hover:scale-110 transition-transform shrink-0" />
                 <div className="text-xs min-w-0">
                   <span className="text-slate-400 block text-[10px]">Primary Consultation</span>
                   <span className="font-semibold text-white truncate block">{siteConfig.contact.phoneDisplay}</span>
@@ -193,9 +203,9 @@ export default function Footer() {
 
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900 border border-navy-800 hover:border-brand-blue text-slate-200 hover:text-white transition-all group"
+                className="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900 border border-navy-800 hover:border-brand-mustard text-slate-200 hover:text-white transition-all group"
               >
-                <Mail className="w-4 h-4 text-brand-blue group-hover:scale-110 transition-transform shrink-0" />
+                <Mail className="w-4 h-4 text-brand-mustard-light group-hover:scale-110 transition-transform shrink-0" />
                 <div className="text-xs min-w-0">
                   <span className="text-slate-400 block text-[10px]">Direct Email</span>
                   <span className="font-semibold text-white truncate block">{siteConfig.contact.email}</span>

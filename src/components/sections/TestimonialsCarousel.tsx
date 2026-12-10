@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
-import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export interface GoogleReview {
   id: string;
@@ -212,249 +213,57 @@ export const googleReviewsData: GoogleReview[] = [
 ];
 
 export default function TestimonialsCarousel() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const checkScroll = () => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-      setCanScrollLeft(scrollLeft > 10);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-      
-      const itemWidth = scrollContainerRef.current.firstElementChild?.clientWidth || 360;
-      const index = Math.round(scrollLeft / itemWidth);
-      setActiveIndex(Math.min(Math.max(index, 0), googleReviewsData.length - 1));
-    }
-  };
+  const featuredReviews = googleReviewsData.slice(0, 6);
+  const current = featuredReviews[activeIndex];
 
   useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (el) {
-      checkScroll();
-      el.addEventListener('scroll', checkScroll, { passive: true });
-      window.addEventListener('resize', checkScroll);
-      return () => {
-        el.removeEventListener('scroll', checkScroll);
-        window.removeEventListener('resize', checkScroll);
-      };
-    }
-  }, []);
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const itemWidth = scrollContainerRef.current.firstElementChild?.clientWidth || 360;
-      const scrollAmount = direction === 'left' ? -itemWidth - 20 : itemWidth + 20;
-      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
-
-  const scrollToIndex = (index: number) => {
-    if (scrollContainerRef.current) {
-      const itemWidth = scrollContainerRef.current.firstElementChild?.clientWidth || 360;
-      scrollContainerRef.current.scrollTo({ left: index * (itemWidth + 20), behavior: 'smooth' });
-    }
-  };
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % featuredReviews.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [featuredReviews.length]);
 
   return (
-    <div className="space-y-8">
-      {/* Header with Google Rating Badge */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-slate-200/80">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-            {/* Google Icon */}
-            <svg className="w-4 h-4" viewBox="0 0 24 24">
-              <path
-                fill="#4285F4"
-                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-              />
-            </svg>
-            <span className="text-xs font-bold text-slate-700 tracking-wider uppercase font-mono">
-              Google Customer Reviews
-            </span>
-          </div>
+    <div className="max-w-3xl mx-auto bg-white/90 backdrop-blur-md px-7 py-10 sm:px-14 sm:py-16 text-center shadow-2xl border border-white/60">
+      <p className="text-xs font-semibold tracking-[0.22em] text-slate-600 uppercase mb-6 font-sans">
+        KIND WORDS
+      </p>
 
-          <h2 className="text-2xl sm:text-3xl font-bold text-navy-950 tracking-tight">
-            What Our Clients Say on Google
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-            Real feedback from verified homeowners and commercial clients who trusted MY SPACE Civil Engineers & Valuers across Bengaluru.
-          </p>
-        </div>
+      <blockquote className="text-lg sm:text-2xl lg:text-[26px] italic text-navy-950 leading-relaxed font-normal min-h-[120px] flex items-center justify-center">
+        &ldquo;{current.review}&rdquo;
+      </blockquote>
 
-        {/* Google My Business Summary Box */}
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm shrink-0">
-          <div className="text-center pr-3 border-r border-slate-200">
-            <div className="text-3xl font-black text-navy-950 leading-none font-mono">
-              4.9
-            </div>
-            <div className="flex items-center justify-center gap-0.5 mt-1 text-amber-400">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              ))}
-            </div>
-            <span className="text-[10px] text-slate-500 font-mono mt-0.5 block">
-              18 Google Reviews
-            </span>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-navy-950">
-              <span>MY SPACE Civil Engineers & Valuers</span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-            </div>
-            <p className="text-[11px] text-slate-500">
-              AECS B Block, Singasandra, Bengaluru
-            </p>
-            <div className="flex items-center gap-2 text-[10px] text-emerald-700 font-semibold">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>Verified Real Estate Builders & Civil Practice</span>
-            </div>
-          </div>
-        </div>
+      <div className="mt-6 text-xs font-semibold tracking-[0.18em] text-slate-600 uppercase font-sans">
+        {current.author} &mdash; {current.location}
       </div>
 
-      {/* Carousel Wrapper */}
-      <div className="relative">
-        <div className="flex items-center justify-between mb-4">
-          <div className="text-xs font-mono text-slate-500">
-            Showing <strong className="text-navy-950 font-bold">{activeIndex + 1}</strong> of <strong className="text-navy-950 font-bold">{googleReviewsData.length}</strong> verified reviews
-          </div>
+      {/* Pagination Dots */}
+      <div className="flex items-center justify-center gap-2.5 mt-7">
+        {featuredReviews.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            aria-label={`View testimonial ${idx + 1}`}
+            className={`w-2.5 h-2.5 rounded-full transition-all ${
+              idx === activeIndex
+                ? 'bg-navy-950 scale-110'
+                : 'bg-slate-400/70 hover:bg-slate-600'
+            }`}
+          />
+        ))}
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scroll('left')}
-              disabled={!canScrollLeft}
-              aria-label="Previous review"
-              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all ${
-                canScrollLeft
-                  ? 'bg-white text-navy-950 border-slate-300 hover:bg-brand-blue hover:text-white hover:border-brand-blue shadow-sm active:scale-95'
-                  : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
-              }`}
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scroll('right')}
-              disabled={!canScrollRight}
-              aria-label="Next review"
-              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all ${
-                canScrollRight
-                  ? 'bg-white text-navy-950 border-slate-300 hover:bg-brand-blue hover:text-white hover:border-brand-blue shadow-sm active:scale-95'
-                  : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
-              }`}
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Scrollable Track Container */}
-        <div
-          ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      {/* Portfolio CTA Button */}
+      <div className="mt-8">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-navy-950 hover:bg-brand-mustard-dark text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors shadow-md"
         >
-          {googleReviewsData.map((item) => (
-            <div
-              key={item.id}
-              className="w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 snap-start rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-blue/50 transition-all p-6 sm:p-7 flex flex-col justify-between space-y-4 group"
-            >
-              <div className="space-y-3.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-0.5 text-amber-400">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1 text-[11px] font-mono text-slate-400">
-                    <span>{item.date}</span>
-                  </div>
-                </div>
-
-                <div className="relative">
-                  <Quote className="w-5 h-5 text-slate-200 mb-1 group-hover:text-brand-blue/30 transition-colors shrink-0" />
-                  <p className="text-xs sm:text-sm text-slate-700 font-sans leading-relaxed">
-                    "{item.review}"
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full ${item.avatarBg} text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm`}>
-                  {item.initials}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs sm:text-sm font-bold text-navy-950 font-sans truncate">
-                      {item.author}
-                    </h3>
-                    <svg className="w-3 h-3 shrink-0" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                      />
-                    </svg>
-                  </div>
-
-                  <p className="text-[11px] text-slate-500 font-mono truncate">
-                    {item.role} • {item.location}
-                  </p>
-                  <span className="inline-block mt-0.5 text-[10px] font-medium text-brand-blue">
-                    {item.projectType}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Carousel Indicator Dots */}
-        <div className="flex items-center justify-center gap-1.5 pt-2">
-          {googleReviewsData.map((_, dotIdx) => (
-            <button
-              key={dotIdx}
-              type="button"
-              onClick={() => scrollToIndex(dotIdx)}
-              aria-label={`Go to review ${dotIdx + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                dotIdx === activeIndex ? 'w-6 bg-brand-blue' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-              }`}
-            />
-          ))}
-        </div>
+          <span>Visit Our Portfolio</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
     </div>
   );

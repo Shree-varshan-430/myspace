@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Roboto, Playfair_Display } from 'next/font/google';
+import { Exo, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -7,18 +7,18 @@ import MobileContactBar from '@/components/layout/MobileContactBar';
 import FloatingContactDock from '@/components/layout/FloatingContactDock';
 import { siteConfig } from '@/data/siteConfig';
 
-const roboto = Roboto({
+const exo = Exo({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  variable: '--font-roboto',
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+  variable: '--font-exo',
   display: 'swap',
 });
 
-const playfairDisplay = Playfair_Display({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
   display: 'swap',
 });
 
@@ -135,7 +135,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`scroll-smooth ${roboto.variable} ${playfairDisplay.variable}`}>
+    <html lang="en" className={`scroll-smooth ${exo.variable} ${spaceGrotesk.variable}`}>
       <head>
         <script
           type="application/ld+json"

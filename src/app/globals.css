@@ -3,16 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --font-roboto: 'Roboto', Arial, sans-serif;
-  --font-playfair: 'Playfair Display', Georgia, serif;
-  --font-manrope: var(--font-roboto);
-  --font-dm-serif: var(--font-playfair);
+  --font-exo: 'Exo', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-roboto: var(--font-space-grotesk);
+  --font-playfair: var(--font-exo);
+  --font-manrope: var(--font-space-grotesk);
+  --font-dm-serif: var(--font-exo);
   --color-navy: #0B1F3A;
   --color-blue: #155EEF;
   --color-steel: #2F6FED;
   --color-sky-mist: #EAF2FF;
   --color-ice-white: #F7FAFF;
   --color-gold: #B77A32;
+  --color-mustard: #D99B26;
+  --color-mustard-light: #F2B73F;
   --color-slate: #334155;
   --color-concrete: #D8DDE5;
   --color-brick: #A85D3A;
@@ -21,28 +25,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-roboto), 'Roboto', Arial, sans-serif;
+    font-family: var(--font-exo), 'Exo', sans-serif;
     color: #334155;
     background-color: #F7FAFF;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Headings, Hero titles, luxury accents: Playfair Display */
-  h1, h2, .font-heading, .font-display, .font-serif, .font-playfair {
-    font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  /* Headings, Hero titles, display accents: Exo */
+  h1, h2, .font-heading, .font-display, .font-serif, .font-exo {
+    font-family: var(--font-exo), 'Exo', sans-serif;
     letter-spacing: -0.015em;
   }
 
-  /* Body copy, cards, UI elements, navigation, buttons, badges: Roboto */
-  h3, h4, h5, h6, .font-sans, .font-roboto {
-    font-family: var(--font-roboto), 'Roboto', Arial, sans-serif;
+  /* Body copy, cards, UI elements, navigation, buttons, badges: Space Grotesk / Exo */
+  h3, h4, h5, h6, .font-sans, .font-space-grotesk {
+    font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
     letter-spacing: -0.005em;
   }
 
   /* Tabular numbers for aligned metrics, counters & pricing */
   .font-mono, .tabular-nums {
-    font-family: var(--font-roboto), 'Roboto', Arial, sans-serif;
+    font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
     font-variant-numeric: tabular-nums;
   }
 
@@ -61,6 +65,25 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
   }
   
   .blueprint-grid {

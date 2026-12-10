@@ -145,132 +145,60 @@ export default function ServicesCarousel() {
 
   return (
     <div className="space-y-8">
-      {/* Header with Navigation Controls */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-brand-blue text-xs font-semibold uppercase tracking-wider mb-2">
-            <Building2 className="w-4 h-4 text-brand-blue" />
-            <span>Our Core Services</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight leading-snug">
-            Engineering, Design & Valuation Under One Roof
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl font-sans">
-            Specialized solutions designed and delivered with single-point engineering accountability across Bengaluru.
-          </p>
+      {/* Centered Editorial Header */}
+      <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="inline-flex items-center justify-center gap-2 text-brand-blue text-xs font-semibold uppercase tracking-wider">
+          <Building2 className="w-4 h-4 text-brand-blue" />
+          <span>Our Core Services</span>
         </div>
-
-        {/* Action & Carousel Arrows */}
-        <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors shadow-sm"
-          >
-            <span>View All</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-
-          <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
-            <button
-              type="button"
-              onClick={() => scroll('left')}
-              disabled={!canScrollLeft}
-              className={`p-2.5 rounded-full border transition-all ${
-                canScrollLeft
-                  ? 'bg-white text-navy-950 border-slate-300 hover:bg-brand-blue hover:text-white hover:border-brand-blue shadow-sm active:scale-95'
-                  : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-50'
-              }`}
-              aria-label="Scroll left"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scroll('right')}
-              disabled={!canScrollRight}
-              className={`p-2.5 rounded-full border transition-all ${
-                canScrollRight
-                  ? 'bg-white text-navy-950 border-slate-300 hover:bg-brand-blue hover:text-white hover:border-brand-blue shadow-sm active:scale-95'
-                  : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-50'
-              }`}
-              aria-label="Scroll right"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-navy-950 tracking-tight leading-[1.15]">
+          Engineering, Design &amp; Valuation Under One Roof
+        </h2>
+        <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto">
+          Specialized solutions designed and delivered with single-point engineering accountability across Bengaluru.
+        </p>
       </div>
 
-      {/* Carousel Track */}
-      <div
-        ref={scrollRef}
-        className="flex gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
-        {coreServicesData.map((service, index) => (
-          <div
-            key={service.id}
-            className="service-carousel-card flex-none w-[300px] sm:w-[350px] lg:w-[380px] snap-start rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-blue/60 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
-          >
-            <div>
-              {/* Card Image */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-navy-950/80 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                  {service.category}
-                </div>
+      {/* 3 in First Row, 2 Centered in Second Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 pt-2">
+        {coreServicesData.map((service, index) => {
+          const colClass =
+            index === 3
+              ? 'lg:col-span-2 lg:col-start-2'
+              : index === 4
+              ? 'lg:col-span-2 lg:col-start-4'
+              : 'lg:col-span-2';
+
+          return (
+            <Link
+              key={service.id}
+              href={`/services/${service.slug}`}
+              className={`${colClass} relative block aspect-[4/3] overflow-hidden bg-slate-100 group shadow-sm hover:shadow-xl transition-all duration-300`}
+            >
+              <img
+                src={service.image}
+                alt={service.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              {/* Overlapping White Label Box in Bottom-Left Corner */}
+              <div className="absolute bottom-0 left-0 bg-white px-5 py-3.5 pr-6 max-w-[88%] shadow-sm border-t-2 border-transparent group-hover:border-brand-mustard transition-colors">
+                <h3 className="text-sm sm:text-base font-semibold text-navy-950 group-hover:text-brand-mustard-dark transition-colors leading-snug">
+                  {service.title}
+                </h3>
               </div>
-
-              {/* Card Content */}
-              <div className="p-6 sm:p-7 space-y-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
-                    {renderServiceIcon(service.iconType)}
-                  </div>
-                  <h3 className="text-lg font-bold text-navy-950 group-hover:text-brand-blue transition-colors leading-snug">
-                    {service.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans line-clamp-3">
-                  {service.description}
-                </p>
-              </div>
-            </div>
-
-            {/* Card Action Link */}
-            <div className="p-6 sm:p-7 pt-0">
-              <Link
-                href={`/services/${service.slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-ice group-hover:bg-brand-blue group-hover:text-white text-navy-950 text-xs font-semibold border border-slate-200/80 group-hover:border-brand-blue transition-all"
-              >
-                <span>Explore {service.title}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </div>
-        ))}
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Pagination Dots */}
-      <div className="flex justify-center items-center gap-2 pt-2">
-        {coreServicesData.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => scrollToIndex(i)}
-            className={`transition-all rounded-full ${
-              activeIndex === i
-                ? 'w-7 h-2 bg-brand-blue'
-                : 'w-2 h-2 bg-slate-300 hover:bg-slate-400'
-            }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
+      <div className="flex justify-center pt-2">
+        <Link
+          href="/services"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors shadow-sm"
+        >
+          <span>View All Services</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </div>
   );

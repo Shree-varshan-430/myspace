@@ -10,6 +10,7 @@ import { projectsData } from '@/data/projects';
 import { faqsData } from '@/data/faqs';
 import FaqAccordion from '@/components/faq/FaqAccordion';
 import ServicesCarousel from '@/components/sections/ServicesCarousel';
+import PortfolioCarousel from '@/components/sections/PortfolioCarousel';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/ScrollReveal';
 
@@ -22,33 +23,38 @@ export default function HomePage() {
       {/* ============================================================
           1. HERO SECTION
       ============================================================ */}
-      <section className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-center pt-32 pb-24 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-36 overflow-hidden">
-        {/* Real-World Architectural Background Image */}
+      <section className="relative min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-center pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-surface-ice">
+        {/* Residential Architectural Hero Background Image */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img
-            src="/images/company/real-project-62.jpeg"
-            alt="My Space Real-World Contemporary House Architecture & Turnkey Execution"
-            className="w-full h-full object-cover object-center scale-105"
+            src="/images/hero/residential-hero-banner.jpg"
+            alt="My Space Residential Villa Construction & Architectural Engineering in Bangalore"
+            className="w-full h-full object-cover object-right lg:object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-navy-950/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/10 lg:from-white/95 lg:via-white/75 lg:to-transparent" />
         </div>
 
         {/* Main Content Area */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <ScrollReveal direction="up" delay={0.1} duration={0.8} className="max-w-3xl space-y-6">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+          <ScrollReveal direction="up" delay={0.1} duration={0.8} className="max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-2 text-brand-mustard-dark text-xs sm:text-sm font-bold uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-brand-mustard" />
+              <span>Building Bengaluru&apos;s Future</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-navy-950 leading-[1.12]">
               <span className="block">We Design, We Build,</span>
-              <span className="block mt-1">And We Value It</span>
+              <span className="block mt-1 text-brand-mustard">And We Value It.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 font-sans leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-slate-700 font-sans leading-relaxed max-w-xl">
               Architectural design, turnkey house construction, bespoke modular interiors, and property valuation under one roof across Bengaluru.
             </p>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            <div className="pt-3 flex flex-wrap items-center gap-4">
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-blue text-white text-sm font-semibold hover:bg-sky-500 active:scale-[0.98] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-brand-mustard text-white text-sm font-semibold hover:bg-brand-mustard-dark active:scale-[0.98] transition-all shadow-lg shadow-brand-mustard/25"
               >
                 <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4" />
@@ -56,65 +62,98 @@ export default function HomePage() {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-semibold backdrop-blur-md border border-white/30 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-navy-950 hover:bg-navy-800 text-white text-sm font-semibold active:scale-[0.98] transition-all shadow-md"
               >
                 <span>Completed Projects</span>
               </Link>
             </div>
           </ScrollReveal>
         </div>
+
+        {/* Angled V-Shape Hero Bottom Divider with Mustard Yellow Accent */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none leading-none">
+          <svg
+            viewBox="0 0 1440 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-10 sm:h-14 lg:h-[72px] block"
+            preserveAspectRatio="none"
+          >
+            <path d="M0 0L720 68L1440 0V72H0V0Z" fill="#FAF9F6" />
+            <path d="M0 0L720 68L1440 0" stroke="#D99B26" strokeWidth="3" />
+          </svg>
+        </div>
       </section>
 
       {/* ============================================================
           2. ABOUT US SECTION
       ============================================================ */}
-      <section id="about-section" className="py-16 sm:py-20 lg:py-24 bg-white scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="about-section" className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-[#FAF9F6] scroll-mt-20">
+        {/* Subtle Architectural Floorplan in Bottom-Right Corner Only */}
+        <div
+          className="absolute right-0 bottom-0 w-[320px] sm:w-[440px] lg:w-[540px] h-[240px] sm:h-[320px] lg:h-[380px] pointer-events-none opacity-[0.22] bg-contain bg-right-bottom bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/backgrounds/corner-floorplan-bg.jpg')",
+            maskImage: 'radial-gradient(ellipse at bottom right, black 40%, transparent 78%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at bottom right, black 40%, transparent 78%)',
+          }}
+          aria-hidden="true"
+        />
+        {/* Faint Vertical Brand Watermark */}
+        <div
+          className="hidden lg:flex items-center justify-center absolute left-4 xl:left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-center pointer-events-none select-none z-0"
+          aria-hidden="true"
+        >
+          <span className="text-6xl xl:text-7xl font-extrabold tracking-[0.28em] text-navy-950/[0.04] uppercase whitespace-nowrap">
+            MY SPACE
+          </span>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             {/* Left Column: Story & Philosophy */}
             <ScrollReveal direction="right" duration={0.7} className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-2 text-brand-blue text-xs font-semibold uppercase tracking-wider">
-                <Home className="w-4 h-4 text-brand-blue" />
-                <span>Complete Building Solutions Under One Roof</span>
+              <div className="flex items-center gap-3 text-brand-mustard-dark text-xs font-bold uppercase tracking-wider">
+                <span className="w-8 h-[2px] bg-brand-mustard inline-block shrink-0" />
+                <span>Complete building solutions under one roof</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight leading-snug">
-                Construction Company in Bangalore with End-to-End Interior & Valuation Solutions
+                Construction, Interiors &amp; Property Valuation in Bangalore
               </h2>
 
-              <div className="space-y-3.5 text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
+              <div className="space-y-3.5 text-sm sm:text-base text-slate-700 font-sans leading-relaxed">
                 <p className="font-semibold text-navy-950">
-                  Plan, design, build, and value your space with one specialized team bringing over 10+ years of industry experience across Bengaluru.
+                  Plan, design and build with My Space, a Bengaluru team with more than 10 years of industry experience.
                 </p>
                 <p>
-                  As a trusted residential and commercial construction company in Bangalore, experienced interior designers, and professional property valuation experts, <strong className="text-navy-950">My Space</strong> turns your vision into reality with an unwavering focus on transparency, milestone-bound delivery, and consistent engineering quality standards.
+                  My Space brings construction, interior design and property valuation together for residential and commercial projects across Bengaluru. From architectural drawings and soil testing to construction and custom modular interiors, one team coordinates each stage so you know what’s happening and what comes next.
                 </p>
                 <p>
-                  Every stage is managed with a clear, unified approach — ensuring your project stays perfectly aligned from soil testing and foundation to bespoke modular interior finishing and comprehensive property valuation. With one single team responsible throughout, you eliminate subcontractor confusion, budget escalations, and timeline delays.
+                  We agree on project milestones, communicate costs clearly and follow consistent engineering standards throughout construction. We also provide professional property valuation and assessment when you need to understand what your property is worth.
                 </p>
               </div>
 
               {/* Core Feature Points */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 <div className="flex items-center gap-2.5 text-navy-950 font-sans font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-brand-mustard shrink-0" />
                   <span>Turnkey House Construction</span>
                 </div>
 
                 <div className="flex items-center gap-2.5 text-navy-950 font-sans font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0" />
-                  <span>Bespoke Modular Interiors</span>
+                  <CheckCircle2 className="w-4 h-4 text-brand-mustard shrink-0" />
+                  <span>Architectural 2D Drawings &amp; 3D Visualizations</span>
                 </div>
 
                 <div className="flex items-center gap-2.5 text-navy-950 font-sans font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0" />
-                  <span>Architectural 2D & 3D Drawing</span>
+                  <CheckCircle2 className="w-4 h-4 text-brand-mustard shrink-0" />
+                  <span>Custom Modular Interiors</span>
                 </div>
 
                 <div className="flex items-center gap-2.5 text-navy-950 font-sans font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0" />
-                  <span>Property Valuation & Assessment</span>
+                  <CheckCircle2 className="w-4 h-4 text-brand-mustard shrink-0" />
+                  <span>Property Valuation &amp; Assessment</span>
                 </div>
               </div>
 
@@ -123,7 +162,7 @@ export default function HomePage() {
                   href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-blue text-white text-xs font-semibold hover:bg-navy-950 transition-all shadow-md group"
                 >
-                  <span>Know More About Us</span>
+                  <span>Learn More About My Space</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -186,116 +225,28 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          4. PROJECTS SECTION
+          4. PORTFOLIO SECTION (CAROUSEL)
       ============================================================ */}
       <section className="py-16 lg:py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-brand-blue text-xs font-semibold uppercase tracking-wider mb-3">
-                <Home className="w-4 h-4 text-brand-blue" />
-                <span>Completed Projects</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight leading-snug">
-                Projects That Show the Work
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors shadow-sm shrink-0"
-            >
-              <span>View All Projects</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </ScrollReveal>
-
-          {/* Project Cards Grid */}
-          <StaggerContainer staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {featuredProjects.map((project) => (
-              <StaggerItem key={project.id} className="h-full">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="group rounded-[32px] sm:rounded-[36px] overflow-hidden bg-white text-navy-950 border border-slate-200 shadow-elevated p-3 sm:p-3.5 flex flex-col justify-between hover:border-brand-blue/60 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 h-full"
-                >
-                  {/* Top Image Frame */}
-                  <div className="relative aspect-[1/1] sm:aspect-[4/3.8] rounded-[26px] overflow-hidden bg-slate-100">
-                    <img
-                      src={project.heroImage}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-
-                    {/* Top Centered Category Pill */}
-                    <div className="absolute top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-blue/90 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide shadow-md z-10 whitespace-nowrap">
-                      {project.category}
-                    </div>
-
-                    {/* Bottom Center Notch */}
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-end z-10 select-none pointer-events-none">
-                      <svg className="w-3.5 h-3.5 text-white block shrink-0 -mr-px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M16 16H0C8.83656 16 16 8.83656 16 0V16Z" />
-                      </svg>
-
-                      <div className="bg-white text-navy-950 px-4 py-1.5 font-mono text-xs font-bold tracking-wider rounded-t-xl border-t border-slate-100 shadow-sm whitespace-nowrap">
-                        {project.builtUpArea}
-                      </div>
-
-                      <svg className="w-3.5 h-3.5 text-white block shrink-0 -ml-px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M0 16H16C7.16344 16 0 8.83656 0 0V16Z" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Middle Identity Row */}
-                  <div className="px-2 sm:px-3 pt-4 pb-3 flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-surface-ice border border-blue-100 text-brand-blue flex items-center justify-center shrink-0 group-hover:bg-brand-blue group-hover:text-white group-hover:border-brand-blue transition-colors shadow-sm">
-                      <span className="font-bold text-base">M</span>
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-bold text-base sm:text-lg text-navy-950 truncate group-hover:text-brand-blue transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-[11px] font-mono text-slate-500 uppercase tracking-wider truncate">
-                        {project.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Bottom Metrics Tray */}
-                  <div className="p-3.5 rounded-2xl bg-surface-ice border border-slate-200/80 flex items-center justify-between mt-1">
-                    <div className="flex-1 pr-3 min-w-0">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">
-                        LOCATION
-                      </span>
-                      <span className="text-xs font-bold text-navy-950 truncate block mt-0.5">
-                        {project.location.split(',')[0]}
-                      </span>
-                    </div>
-
-                    <div className="w-px h-6 bg-slate-200" />
-
-                    <div className="flex-1 pl-4 text-right min-w-0">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">
-                        STATUS
-                      </span>
-                      <span className="text-xs font-bold text-brand-blue truncate block mt-0.5">
-                        {project.status}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <PortfolioCarousel projects={featuredProjects} />
         </div>
       </section>
 
       {/* ============================================================
           5. TESTIMONIALS SECTION
       ============================================================ */}
-      <section className="py-16 lg:py-24 bg-surface-ice border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-slate-200 bg-navy-950">
+        <div
+          className="absolute inset-0 pointer-events-none bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/company/interior-design-hero.jpeg')" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none bg-navy-950/25"
+          aria-hidden="true"
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <TestimonialsCarousel />
         </div>
       </section>
@@ -342,6 +293,55 @@ export default function HomePage() {
                 showViewAll={false}
               />
             </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          7. IMAGE-BASED BANNER CTA (BEFORE FOOTER)
+      ============================================================ */}
+      <section className="relative py-20 lg:py-28 overflow-hidden bg-navy-950">
+        <div
+          className="absolute inset-0 pointer-events-none bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/company/real-project-62.jpeg')" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-navy-950/95 via-navy-950/85 to-navy-950/65"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-2xl space-y-6">
+            <div className="flex items-center gap-3 text-brand-mustard-light text-xs font-bold uppercase tracking-widest">
+              <span className="w-8 h-[2px] bg-brand-mustard inline-block shrink-0" />
+              <span>Start Your Project With Us</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+              Ready to Build Your Dream Space in Bengaluru?
+            </h2>
+
+            <p className="text-base sm:text-lg text-slate-200 font-sans leading-relaxed">
+              Get a transparent BOQ estimate, 2D/3D architectural consultation, and milestone-backed execution plan from our engineering team.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-brand-mustard hover:bg-brand-mustard-dark text-white text-sm font-semibold shadow-lg shadow-brand-mustard/25 active:scale-[0.98] transition-all"
+              >
+                <span>Get Free Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <a
+                href="tel:+919686114330"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold backdrop-blur-md border border-white/25 active:scale-[0.98] transition-all"
+              >
+                <span>Call +91 96861 14330</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

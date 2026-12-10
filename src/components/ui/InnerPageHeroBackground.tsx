@@ -9,7 +9,7 @@ interface InnerPageHeroBackgroundProps {
 export default function InnerPageHeroBackground({
   imageSrc = '/images/company/showroom-1.jpeg',
   imageAlt = 'My Space Engineering & Architecture',
-  opacityClassName = 'opacity-20',
+  opacityClassName = 'opacity-50',
 }: InnerPageHeroBackgroundProps) {
   return (
     <>
@@ -22,7 +22,7 @@ export default function InnerPageHeroBackground({
           loading="eager"
         />
         {/* Soft Contrast Gradient to guarantee typography legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/80 via-navy-950/55 to-navy-950/35" />
       </div>
 
       {/* Subtle Blueprint Grid Texture */}
