@@ -6,7 +6,7 @@ import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-white border-t border-navy-800 relative overflow-hidden">
+    <footer className="bg-navy-950 text-white border-t-4 border-brand-mustard relative overflow-hidden">
       {/* Subtle architectural background image */}
       <div
         className="absolute inset-0 pointer-events-none opacity-20 bg-cover bg-center bg-no-repeat"

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export interface GoogleReview {
   id: string;
@@ -230,13 +231,23 @@ export default function TestimonialsCarousel() {
         KIND WORDS
       </p>
 
-      <blockquote className="text-lg sm:text-2xl lg:text-[26px] italic text-navy-950 leading-relaxed font-normal min-h-[120px] flex items-center justify-center">
-        &ldquo;{current.review}&rdquo;
-      </blockquote>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <blockquote className="text-lg sm:text-2xl lg:text-[26px] italic text-navy-950 leading-relaxed font-normal min-h-[120px] flex items-center justify-center">
+            &ldquo;{current.review}&rdquo;
+          </blockquote>
 
-      <div className="mt-6 text-xs font-semibold tracking-[0.18em] text-slate-600 uppercase font-sans">
-        {current.author} &mdash; {current.location}
-      </div>
+          <div className="mt-6 text-xs font-semibold tracking-[0.18em] text-slate-600 uppercase font-sans">
+            {current.author} &mdash; {current.location}
+          </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Pagination Dots */}
       <div className="flex items-center justify-center gap-2.5 mt-7">
@@ -259,7 +270,7 @@ export default function TestimonialsCarousel() {
       <div className="mt-8">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-navy-950 hover:bg-brand-mustard-dark text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors shadow-md"
+          className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-brand-mustard hover:bg-brand-mustard-dark text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors shadow-md"
         >
           <span>Visit Our Portfolio</span>
           <ArrowRight className="w-4 h-4" />

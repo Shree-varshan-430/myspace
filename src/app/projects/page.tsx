@@ -188,7 +188,7 @@ export default function ProjectsIndexPage() {
                     onClick={() => setSelectedLocation(loc)}
                     className={`px-3 py-1 rounded-md text-xs font-mono transition-all ${
                       isSelected
-                        ? 'bg-brand-blue text-white font-bold shadow-sm'
+                        ? 'bg-brand-mustard text-white font-bold shadow-sm'
                         : 'bg-surface-ice border border-slate-200/60 text-slate-600 hover:bg-slate-100 hover:text-navy-950 font-medium'
                     }`}
                   >
@@ -228,7 +228,7 @@ export default function ProjectsIndexPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-semibold hover:bg-brand-mustard-dark transition-colors inline-flex items-center gap-1.5"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Show All Works</span>
@@ -327,7 +327,7 @@ export default function ProjectsIndexPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-semibold hover:bg-brand-mustard-dark transition-colors inline-flex items-center gap-1.5"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Show All Case Studies</span>

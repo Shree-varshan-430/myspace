@@ -72,7 +72,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
 
           <div className="max-w-3xl space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3 py-1 rounded-md bg-brand-blue text-white text-xs font-semibold">
+              <span className="px-3 py-1 rounded-md bg-brand-mustard text-white text-xs font-semibold">
                 {project.category}
               </span>
               <span className={`px-2.5 py-1 rounded text-xs font-semibold ${

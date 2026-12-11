@@ -4,10 +4,10 @@ export const siteConfig = {
   tagline: "Complete Building Solutions Under One Roof",
   location: "Bangalore / Bengaluru, Karnataka, India",
   address: {
-    street: "14/2, 2nd Floor, Outer Ring Road, HSR Layout Sector 5",
+    street: "32, 2nd Main Rd, B Block, AECS Layout, Singasandra",
     city: "Bengaluru",
     state: "Karnataka",
-    postalCode: "560102",
+    postalCode: "560114",
     country: "India",
   },
   contact: {

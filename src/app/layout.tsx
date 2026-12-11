@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import MobileContactBar from '@/components/layout/MobileContactBar';
 import FloatingContactDock from '@/components/layout/FloatingContactDock';
+import MotionProvider from '@/components/ui/MotionProvider';
 import { siteConfig } from '@/data/siteConfig';
 
 const exo = Exo({
@@ -144,7 +145,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-surface-ice text-slate-800 antialiased selection:bg-brand-blue selection:text-white">
         <Header />
-        <main className="flex-grow">{children}</main>
+        <MotionProvider>
+          <main className="flex-grow">{children}</main>
+        </MotionProvider>
         <Footer />
         <FloatingContactDock />
         <MobileContactBar />

@@ -7,7 +7,7 @@ interface InnerPageHeroBackgroundProps {
 }
 
 export default function InnerPageHeroBackground({
-  imageSrc = '/images/company/showroom-1.jpeg',
+  imageSrc = '/images/hero/hero-house.jpg',
   imageAlt = 'My Space Engineering & Architecture',
   opacityClassName = 'opacity-50',
 }: InnerPageHeroBackgroundProps) {

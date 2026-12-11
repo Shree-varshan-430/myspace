@@ -30,9 +30,9 @@ export default function MobileContactBar() {
         {/* Call Action */}
         <a
           href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-navy-900 border border-navy-700 text-white text-xs font-semibold hover:bg-navy-800 active:scale-95 transition-all"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-brand-sage text-white text-xs font-semibold hover:bg-brand-sage-dark active:scale-95 transition-all shadow-sm"
         >
-          <Phone className="w-4 h-4 text-brand-blue" />
+          <Phone className="w-4 h-4 text-white" />
           <span>Call</span>
         </a>
 
@@ -52,7 +52,7 @@ export default function MobileContactBar() {
         {/* Enquire Action */}
         <Link
           href="/contact"
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-brand-blue text-white text-xs font-semibold hover:bg-brand-steel active:scale-95 transition-all shadow-blueprint"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-brand-mustard text-white text-xs font-semibold hover:bg-brand-mustard-dark active:scale-95 transition-all shadow-sm"
         >
           <span>Enquire</span>
           <ArrowRight className="w-3.5 h-3.5" />

@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { servicesData, ServiceItem } from '@/data/services';
 import { serviceDetailsLookup, DetailedServiceData } from '@/data/serviceDetailsData';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import InnerPageHeroBackground from '@/components/ui/InnerPageHeroBackground';
 import FaqAccordion from '@/components/faq/FaqAccordion';
 import { FaqItem } from '@/data/faqs';
 import {
@@ -453,6 +454,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
             HERO BANNER
         ============================================================ */}
         <section className="bg-navy-950 text-white py-14 lg:py-20 relative overflow-hidden border-b border-navy-800">
+          <InnerPageHeroBackground />
           <div className="absolute inset-0 bg-radial-vignette opacity-70 pointer-events-none" />
           <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-blue/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -509,7 +511,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         <section className="py-16 lg:py-24 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-bold text-brand-blue uppercase tracking-widest block">
+              <span className="text-xs font-bold text-brand-mustard-dark uppercase tracking-widest block">
                 Section 01 • Definition & Purpose
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight">
@@ -525,7 +527,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="lg:col-span-7 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-5 rounded-2xl bg-surface-ice border border-slate-200 space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-xl bg-brand-mustard/15 text-brand-mustard-dark flex items-center justify-center font-bold text-sm">
                       01
                     </div>
                     <h3 className="font-bold text-base text-navy-950">Bank Mortgage & Home Loans</h3>
@@ -535,7 +537,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                   </div>
 
                   <div className="p-5 rounded-2xl bg-surface-ice border border-slate-200 space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-xl bg-brand-mustard/15 text-brand-mustard-dark flex items-center justify-center font-bold text-sm">
                       02
                     </div>
                     <h3 className="font-bold text-base text-navy-950">Capital Gains Tax (Sec 54/54EC)</h3>
@@ -545,7 +547,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                   </div>
 
                   <div className="p-5 rounded-2xl bg-surface-ice border border-slate-200 space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-xl bg-brand-mustard/15 text-brand-mustard-dark flex items-center justify-center font-bold text-sm">
                       03
                     </div>
                     <h3 className="font-bold text-base text-navy-950">Visa & Immigrant Net Worth</h3>
@@ -555,7 +557,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                   </div>
 
                   <div className="p-5 rounded-2xl bg-surface-ice border border-slate-200 space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-xl bg-brand-mustard/15 text-brand-mustard-dark flex items-center justify-center font-bold text-sm">
                       04
                     </div>
                     <h3 className="font-bold text-base text-navy-950">Family Settlement & Division</h3>
@@ -604,7 +606,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         <section className="py-16 lg:py-24 bg-surface-ice border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-bold text-brand-blue uppercase tracking-widest block">
+              <span className="text-xs font-bold text-brand-mustard-dark uppercase tracking-widest block">
                 Section 02 • Scope & Asset Types
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight">
@@ -624,7 +626,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                     className="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-blue/60 hover:shadow-xl transition-all duration-300 space-y-4"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-2xl bg-brand-mustard/15 text-brand-mustard-dark flex items-center justify-center shrink-0">
                         <IconComponent className="w-6 h-6" />
                       </div>
                       <h3 className="text-xl font-bold text-navy-950">
@@ -662,7 +664,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         <section className="py-16 lg:py-24 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-bold text-brand-blue uppercase tracking-widest block">
+              <span className="text-xs font-bold text-brand-mustard-dark uppercase tracking-widest block">
                 Section 03 • Fast 3-Step Process
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight">
@@ -676,10 +678,10 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
             {/* 3 Step Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               <div className="p-6 sm:p-7 rounded-3xl bg-surface-ice border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-blue/15 absolute top-4 right-4 select-none">
+                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-mustard/25 absolute top-4 right-4 select-none">
                   01
                 </span>
-                <span className="text-xs font-mono font-bold text-brand-blue uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-brand-mustard-dark uppercase tracking-widest">
                   Step 01
                 </span>
                 <h3 className="text-lg font-bold text-navy-950">
@@ -691,10 +693,10 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
 
               <div className="p-6 sm:p-7 rounded-3xl bg-surface-ice border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-blue/15 absolute top-4 right-4 select-none">
+                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-mustard/25 absolute top-4 right-4 select-none">
                   02
                 </span>
-                <span className="text-xs font-mono font-bold text-brand-blue uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-brand-mustard-dark uppercase tracking-widest">
                   Step 02
                 </span>
                 <h3 className="text-lg font-bold text-navy-950">
@@ -706,10 +708,10 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
 
               <div className="p-6 sm:p-7 rounded-3xl bg-surface-ice border border-slate-200/90 shadow-sm space-y-3 relative overflow-hidden">
-                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-blue/15 absolute top-4 right-4 select-none">
+                <span className="text-4xl sm:text-5xl font-mono font-black text-brand-mustard/25 absolute top-4 right-4 select-none">
                   03
                 </span>
-                <span className="text-xs font-mono font-bold text-brand-blue uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-brand-mustard-dark uppercase tracking-widest">
                   Step 03
                 </span>
                 <h3 className="text-lg font-bold text-navy-950">
@@ -947,6 +949,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
           PAGE HERO BANNER
       ============================================================ */}
       <section className="bg-navy-950 text-white py-14 lg:py-20 relative overflow-hidden border-b border-navy-800">
+        <InnerPageHeroBackground />
         <div className="absolute inset-0 bg-radial-vignette opacity-70 pointer-events-none" />
         <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-blue/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -982,7 +985,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
             {/* Left Column: What We Build */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
-                <span className="text-xs font-bold text-brand-blue uppercase tracking-widest block">
+                <span className="text-xs font-bold text-brand-mustard-dark uppercase tracking-widest block">
                   Core Deliverables
                 </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-950 tracking-tight leading-snug">

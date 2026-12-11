@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { StaggerContainer, StaggerItem } from '@/components/ui/ScrollReveal';
 import {
   ChevronLeft,
   ChevronRight,
@@ -147,8 +148,8 @@ export default function ServicesCarousel() {
     <div className="space-y-8">
       {/* Centered Editorial Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center justify-center gap-2 text-brand-blue text-xs font-semibold uppercase tracking-wider">
-          <Building2 className="w-4 h-4 text-brand-blue" />
+        <div className="inline-flex items-center justify-center gap-2 text-brand-mustard-dark text-xs font-semibold uppercase tracking-wider">
+          <Building2 className="w-4 h-4 text-brand-mustard" />
           <span>Our Core Services</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-navy-950 tracking-tight leading-[1.15]">
@@ -160,7 +161,7 @@ export default function ServicesCarousel() {
       </div>
 
       {/* 3 in First Row, 2 Centered in Second Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 pt-2">
+      <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 pt-2">
         {coreServicesData.map((service, index) => {
           const colClass =
             index === 3
@@ -170,31 +171,32 @@ export default function ServicesCarousel() {
               : 'lg:col-span-2';
 
           return (
-            <Link
-              key={service.id}
-              href={`/services/${service.slug}`}
-              className={`${colClass} relative block aspect-[4/3] overflow-hidden bg-slate-100 group shadow-sm hover:shadow-xl transition-all duration-300`}
-            >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              {/* Overlapping White Label Box in Bottom-Left Corner */}
-              <div className="absolute bottom-0 left-0 bg-white px-5 py-3.5 pr-6 max-w-[88%] shadow-sm border-t-2 border-transparent group-hover:border-brand-mustard transition-colors">
-                <h3 className="text-sm sm:text-base font-semibold text-navy-950 group-hover:text-brand-mustard-dark transition-colors leading-snug">
-                  {service.title}
-                </h3>
-              </div>
-            </Link>
+            <StaggerItem key={service.id} className={colClass}>
+              <Link
+                href={`/services/${service.slug}`}
+                className="relative block aspect-[4/3] overflow-hidden bg-slate-100 group shadow-sm hover:shadow-xl transition-all duration-300"
+              >
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                {/* Overlapping White Label Box in Bottom-Left Corner */}
+                <div className="absolute bottom-0 left-0 bg-white px-5 py-3.5 pr-6 max-w-[88%] shadow-sm border-t-2 border-transparent group-hover:border-brand-mustard transition-colors">
+                  <h3 className="text-sm sm:text-base font-semibold text-navy-950 group-hover:text-brand-mustard-dark transition-colors leading-snug">
+                    {service.title}
+                  </h3>
+                </div>
+              </Link>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerContainer>
 
       <div className="flex justify-center pt-2">
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-navy-950 text-white text-xs font-semibold hover:bg-brand-blue transition-colors shadow-sm"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-mustard text-white text-xs font-semibold hover:bg-brand-mustard-dark transition-colors shadow-sm"
         >
           <span>View All Services</span>
           <ArrowRight className="w-3.5 h-3.5" />
